@@ -1,0 +1,11 @@
+pandas
+gdown
+matplotlib
+ultralytics
+pycapnp
+zstandard
+PyQt6
+opencv-python
+pyyaml
+scikit-learn
+joblib

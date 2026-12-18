@@ -1,0 +1,597 @@
+next_id: 39
+signs:
+- id: 1
+  speed: 25
+  start:
+    latitude: 41.5832433
+    longitude: -87.4713869
+    heading: 182.5
+  end:
+    latitude: 41.5828987
+    longitude: -87.4713794
+    heading: 176.1
+  spans:
+    day:
+    - - 992
+      - 1137
+- id: 2
+  speed: 35
+  start:
+    latitude: 41.5811622
+    longitude: -87.4721199
+    heading: 270.5
+  end:
+    latitude: 41.5811618
+    longitude: -87.4725935
+    heading: 270.2
+  spans:
+    day:
+    - - 1707
+      - 1765
+    night:
+    - - 1702
+      - 1759
+- id: 3
+  speed: 25
+  start:
+    latitude: 41.5813195
+    longitude: -87.4761123
+    heading: 0.0
+  end:
+    latitude: 41.5818397
+    longitude: -87.4760398
+    heading: 9.1
+  spans:
+    day:
+    - - 2266
+      - 2392
+    night:
+    - - 2878
+      - 2961
+- id: 4
+  speed: 35
+  start:
+    latitude: 41.588345
+    longitude: -87.4768899
+    heading: 90.4
+  end:
+    latitude: 41.5883389
+    longitude: -87.4761298
+    heading: 90.2
+  spans:
+    day:
+    - - 4577
+      - 4664
+    night:
+    - - 5030
+      - 5106
+- id: 5
+  speed: 35
+  start:
+    latitude: 41.5883364
+    longitude: -87.4748423
+    heading: 90.1
+  end:
+    latitude: 41.5883369
+    longitude: -87.4743262
+    heading: 90.1
+  spans:
+    day:
+    - - 4806
+      - 4863
+    night:
+    - - 5846
+      - 5902
+- id: 6
+  speed: 35
+  start:
+    latitude: 41.5883901
+    longitude: -87.4716337
+    heading: 90.8
+  end:
+    latitude: 41.5883958
+    longitude: -87.4714956
+    heading: 86.0
+  spans:
+    day:
+    - - 5214
+      - 7902
+    night:
+    - - 6255
+      - 7225
+- id: 7
+  speed: 25
+  start:
+    latitude: 41.5920544
+    longitude: -87.4743804
+    heading: 278.3
+  end:
+    latitude: 41.5920832
+    longitude: -87.4748235
+    heading: 271.8
+  spans:
+    day:
+    - - 9646
+      - 9709
+    night:
+    - - 8643
+      - 8785
+- id: 8
+  speed: 25
+  start:
+    latitude: 41.5920926
+    longitude: -87.4760186
+    heading: 270.3
+  end:
+    latitude: 41.5920969
+    longitude: -87.4766691
+    heading: 270.2
+  spans:
+    day:
+    - - 9866
+      - 9948
+    night:
+    - - 8969
+      - 9035
+- id: 9
+  speed: 25
+  start:
+    latitude: 41.5921025
+    longitude: -87.4775272
+    heading: 270.9
+  end:
+    latitude: 41.5921056
+    longitude: -87.4781468
+    heading: 269.7
+  spans:
+    day:
+    - - 10056
+      - 10127
+    night:
+    - - 9146
+      - 9223
+- id: 10
+  speed: 25
+  start:
+    latitude: 41.5921071
+    longitude: -87.4789077
+    heading: 270.2
+  end:
+    latitude: 41.5921077
+    longitude: -87.4791681
+    heading: 270.2
+  spans:
+    day:
+    - - 10222
+      - 10252
+    night:
+    - - 9273
+      - 9370
+- id: 11
+  speed: 35
+  start:
+    latitude: 41.5918527
+    longitude: -87.4810173
+    heading: 186.4
+  end:
+    latitude: 41.5917489
+    longitude: -87.4810124
+    heading: 173.2
+  spans:
+    day:
+    - - 11245
+      - 11269
+    night:
+    - - 13148
+      - 13173
+- id: 12
+  speed: 35
+  start:
+    latitude: 41.5810864
+    longitude: -87.4810715
+    heading: 179.4
+  end:
+    latitude: 41.5807446
+    longitude: -87.4810652
+    heading: 179.6
+  spans:
+    night:
+    - - 17589
+      - 17672
+- id: 13
+  speed: 35
+  start:
+    latitude: 41.5811877
+    longitude: -87.4814029
+    heading: 271.3
+  end:
+    latitude: 41.5811872
+    longitude: -87.4817763
+    heading: 268.6
+  spans:
+    day:
+    - - 13424
+      - 13478
+    night:
+    - - 20315
+      - 20400
+- id: 14
+  speed: 20
+  start:
+    latitude: 41.5811851
+    longitude: -87.4833688
+    heading: 270.0
+  end:
+    latitude: 41.5811884
+    longitude: -87.483823
+    heading: 271.5
+  spans:
+    day:
+    - - 13667
+      - 13721
+  hidden:
+  - night
+- id: 15
+  speed: 35
+  start:
+    latitude: 41.5812026
+    longitude: -87.4854522
+    heading: 270.8
+  end:
+    latitude: 41.5812204
+    longitude: -87.4860908
+    heading: 271.7
+  spans:
+    day:
+    - - 13912
+      - 13991
+    night:
+    - - 20960
+      - 21029
+- id: 16
+  speed: 20
+  start:
+    latitude: 41.588412
+    longitude: -87.490442
+    heading: 81.1
+  end:
+    latitude: 41.5884376
+    longitude: -87.4900836
+    heading: 85.8
+  spans:
+    day:
+    - - 16447
+      - 16525
+    night:
+    - - 23741
+      - 23816
+- id: 17
+  speed: 35
+  start:
+    latitude: 41.5884283
+    longitude: -87.4874402
+    heading: 90.3
+  end:
+    latitude: 41.5884231
+    longitude: -87.4867937
+    heading: 90.7
+  spans:
+    day:
+    - - 16865
+      - 16942
+    night:
+    - - 24151
+      - 24219
+- id: 18
+  speed: 20
+  start:
+    latitude: 41.5883462
+    longitude: -87.4857983
+    heading: 163.9
+  end:
+    latitude: 41.5880429
+    longitude: -87.4857913
+    heading: 179.7
+  spans:
+    day:
+    - - 17213
+      - 17299
+    night:
+    - - 24477
+      - 24547
+- id: 19
+  speed: 20
+  start:
+    latitude: 41.5866677
+    longitude: -87.4858683
+    heading: 252.8
+  end:
+    latitude: 41.5866457
+    longitude: -87.4864213
+    heading: 269.2
+  spans:
+    day:
+    - - 17691
+      - 17802
+    night:
+    - - 24986
+      - 25071
+- id: 20
+  speed: 25
+  start:
+    latitude: 41.5866478
+    longitude: -87.4882854
+    heading: 270.5
+  end:
+    latitude: 41.5866639
+    longitude: -87.4887115
+    heading: 272.1
+  spans:
+    day:
+    - - 18070
+      - 18135
+  hidden:
+  - night
+- id: 21
+  speed: 35
+  start:
+    latitude: 41.5840686
+    longitude: -87.4905862
+    heading: 173.1
+  end:
+    latitude: 41.5837626
+    longitude: -87.4904235
+    heading: 148.8
+  spans:
+    day:
+    - - 19126
+      - 19209
+    night:
+    - - 26564
+      - 26617
+- id: 22
+  speed: 35
+  start:
+    latitude: 41.5833423
+    longitude: -87.4900007
+    heading: 141.4
+  end:
+    latitude: 41.5831596
+    longitude: -87.4898175
+    heading: 142.6
+  spans:
+    day:
+    - - 19309
+      - 19348
+  hidden:
+  - night
+- id: 23
+  speed: 35
+  start:
+    latitude: 41.582151
+    longitude: -87.4887885
+    heading: 142.8
+  end:
+    latitude: 41.5819377
+    longitude: -87.4885753
+    heading: 143.0
+  spans:
+    day:
+    - - 19556
+      - 19601
+    night:
+    - - 26990
+      - 27046
+- id: 24
+  speed: 20
+  start:
+    latitude: 41.581097
+    longitude: -87.4786417
+    heading: 90.5
+  end:
+    latitude: 41.5810945
+    longitude: -87.4782181
+    heading: 90.4
+  spans:
+    day:
+    - - 21668
+      - 21717
+    night:
+    - - 29301
+      - 29333
+- id: 25
+  speed: 35
+  start:
+    latitude: 41.5810908
+    longitude: -87.477398
+    heading: 90.5
+  end:
+    latitude: 41.5810876
+    longitude: -87.4770755
+    heading: 90.5
+  spans:
+    day:
+    - - 21812
+      - 21852
+    night:
+    - - 29430
+      - 29471
+- id: 26
+  speed: 35
+  start:
+    latitude: 41.5810521
+    longitude: -87.4733251
+    heading: 85.8
+  end:
+    latitude: 41.5810642
+    longitude: -87.4727944
+    heading: 90.6
+  spans:
+    day:
+    - - 22651
+      - 22704
+  hidden:
+  - night
+- id: 27
+  speed: 35
+  start:
+    latitude: 41.5810466
+    longitude: -87.4662415
+    heading: 89.0
+  end:
+    latitude: 41.581046
+    longitude: -87.465745
+    heading: 90.9
+  spans:
+    day:
+    - - 23352
+      - 23411
+    night:
+    - - 30844
+      - 30885
+- id: 28
+  speed: 20
+  start:
+    latitude: 41.5810421
+    longitude: -87.4647666
+    heading: 90.3
+  end:
+    latitude: 41.58104
+    longitude: -87.46432
+    heading: 91.1
+  spans:
+    day:
+    - - 23528
+      - 23576
+  hidden:
+  - night
+- id: 29
+  speed: 35
+  start:
+    latitude: 41.5803262
+    longitude: -87.4617207
+    heading: 179.6
+  end:
+    latitude: 41.5799403
+    longitude: -87.4617196
+    heading: 180.6
+  spans:
+    day:
+    - - 24194
+      - 24275
+    night:
+    - - 31699
+      - 31773
+- id: 30
+  speed: 35
+  start:
+    latitude: 41.5778538
+    longitude: -87.4616536
+    heading: 178.6
+  end:
+    latitude: 41.5777261
+    longitude: -87.4616505
+    heading: 178.8
+  spans:
+    day:
+    - - 24589
+      - 24608
+    night:
+    - - 32947
+      - 32977
+- id: 31
+  speed: 25
+  start:
+    latitude: 41.5737147
+    longitude: -87.4568713
+    heading: 76.9
+  end:
+    latitude: 41.5737403
+    longitude: -87.4562021
+    heading: 89.2
+  spans:
+    day:
+    - - 27351
+      - 27446
+    night:
+    - - 40373
+      - 40464
+- id: 32
+  speed: 25
+  start:
+    latitude: 41.5737389
+    longitude: -87.4521832
+    heading: 90.4
+  end:
+    latitude: 41.5737358
+    longitude: -87.4516966
+    heading: 90.2
+  spans:
+    day:
+    - - 27778
+      - 27819
+    night:
+    - - 40784
+      - 40823
+- id: 33
+  speed: 25
+  start:
+    latitude: 41.5719533
+    longitude: -87.4418333
+    heading: 115.5
+  end:
+    latitude: 41.5717847
+    longitude: -87.4413806
+    heading: 116.4
+  spans:
+    day:
+    - - 28769
+      - 28819
+    night:
+    - - 41717
+      - 41765
+- id: 34
+  speed: 25
+  start:
+    latitude: 41.5713598
+    longitude: -87.4402504
+    heading: 116.5
+  end:
+    latitude: 41.5711767
+    longitude: -87.4397626
+    heading: 115.6
+  spans:
+    night:
+    - - 41894
+      - 41954
+- id: 35
+  speed: 45
+  start:
+    latitude: 41.5665853
+    longitude: -87.4329626
+    heading: 179.1
+  end:
+    latitude: 41.5661444
+    longitude: -87.4329482
+    heading: 178.4
+  spans:
+    day:
+    - - 30027
+      - 30073
+    night:
+    - - 42956
+      - 42994
+- id: 38
+  speed: 35
+  start:
+    latitude: 41.5883485
+    longitude: -87.4810637
+    heading: 180.8
+  end:
+    latitude: 41.5880811
+    longitude: -87.4810621
+    heading: 179.1
+  spans:
+    night:
+    - - 14049
+      - 14104
