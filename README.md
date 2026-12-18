@@ -62,7 +62,11 @@ Training YOLO needs a GPU.
 
 Cells keep their saved outputs. The slow steps (training, running YOLO on the drives) skip themselves when their saved results already exist.
 
-Model files (`model.pt`, `classifiers.joblib`) are not in the repo because of their size. Run notebooks 2 and 3 to rebuild them.
+The trained YOLO models (`versions/v1/model.pt`, `versions/v2/model.pt`) are in the repo, so YOLO doesn't need retraining. The classifiers file (`classifiers.joblib`, 67 MB) is not, so run `3_classifiers.ipynb` to rebuild it.
+
+## Report and slides
+
+The final report is [docs/report.pdf](docs/report.pdf) and the slides are [docs/slides.pdf](docs/slides.pdf). The slides' videos don't play in the PDF.
 
 ## Data
 
@@ -104,6 +108,7 @@ It only views saved results, so run `2_yolo.ipynb` first. Clips need ffmpeg.
 | Folder | What's in it |
 |---|---|
 | `1_data` ... `4_results` | The notebooks |
+| `docs` | The final report and slides |
 | `versions/v1`, `versions/v2` | `training/` (training scores per epoch, left-out photos), `drives/` (YOLO boxes in `<drive>.csv`, classifier answers in `<drive>_speeds.csv`), `charts/` |
 | `data/drive` | `signs.yaml`, plus GPS, Honda readings and annotations for each drive. The videos go here when `1_data.ipynb` downloads them |
 | `tools` | `app.py` (viewer and label editor), `annotations.py` (makes the annotation and GPS files from comma logs), `cereal/` (log format), `fonts/` |

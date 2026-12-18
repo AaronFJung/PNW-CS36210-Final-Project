@@ -1,11 +1,11 @@
 .venv/
 runs
 speed.yaml
-*.pt
 *.joblib
 __pycache__/
 .claude/
 tools/comma-download/
+/yolo26n.pt
 docs/*.pptx
 data/*
 !data/drive/
