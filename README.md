@@ -1,6 +1,6 @@
-# Day, Night, Rain, and Speed Limits
+# Rain, Night, and Speed Limits
 
-**Can simple machine learning read speed limit signs as well as Honda Sensing?**
+**Can Simple Machine Learning Keep Up with Honda Sensing?**
 
 [Getting started](docs/setup.md)&nbsp;&nbsp;[Report](docs/report.pdf)&nbsp;&nbsp;[Slides](docs/slides.pdf)
 
