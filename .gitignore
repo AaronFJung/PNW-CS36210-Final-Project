@@ -8,6 +8,7 @@ tools/comma-download/
 /yolo26n.pt
 docs/*.pptx
 data/*
+!data/left_out_photos.txt
 !data/drive/
 data/drive/*
 !data/drive/signs.yaml
