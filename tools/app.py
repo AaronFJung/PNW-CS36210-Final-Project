@@ -48,7 +48,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-TITLE = "CS 46200 AJ Final Project"
+TITLE = "CS 36210 AJ Final Project"
 ROOT = Path(__file__).resolve().parent.parent  # the project folder
 DRIVES, VERSIONS = ROOT / "data" / "drive", ROOT / "versions"
 SIGNS = DRIVES / "signs.yaml"  # the real signs, shared by every drive
