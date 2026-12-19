@@ -4,7 +4,6 @@ speed.yaml
 *.joblib
 __pycache__/
 .claude/
-tools/comma-download/
 /yolo26n.pt
 docs/*.pptx
 data/*
