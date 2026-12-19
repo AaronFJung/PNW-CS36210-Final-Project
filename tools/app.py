@@ -109,7 +109,7 @@ def drive_names():
 
 
 def version_names():
-    names = (folder.parent.name for folder in VERSIONS.glob("*/drives"))
+    names = {file.parent.parent.name for file in VERSIONS.glob("*/drives/*.csv")}  # only versions with saved results
     return sorted(names, key=lambda name: (len(name), name))  # so v10 comes after v9
 
 
