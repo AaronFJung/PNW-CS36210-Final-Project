@@ -1,19 +1,10 @@
-# Rain, Night, and Speed Limits
+# Day, Night, Rain, and Speed Limits
 
-**Can simple machine learning keep up with Honda Sensing?** CS 36210 Intro to AI final project.
+**Can simple machine learning read speed limit signs as well as Honda Sensing?**<br>
+CS 36210, Introduction to Artificial Intelligence, Final Project
 
-YOLO finds US speed limit signs in two dashcam drives, one in the day and one at night. Four simple classifiers then read the speed, and we compare them with what Honda Sensing's dashboard showed.
+[Getting started](docs/setup.md)&nbsp;&nbsp;[Report](docs/report.pdf)&nbsp;&nbsp;[Slides](docs/slides.pdf)
 
-| Signs read right, out of 30 | Day | Night |
-|---|---|---|
-| Honda Sensing | 30 | 29 |
-| Neural network | 24 | 20 |
-| Logistic regression | 24 | 15 |
-| Decision tree | 24 | 12 |
-| kNN | 15 | 8 |
+https://github.com/user-attachments/assets/868f015f-7caf-4297-86ef-27b6413e71ea
 
-**Answer:** Honda wins! The Neural Network comes in 2nd.
-
-- [Setup](docs/setup.md): install, run the notebooks, use the drive app
-- [Overview](docs/overview.md): the pipeline, all the results, data and folders
-- [Report](docs/report.pdf) and [slides](docs/slides.pdf) (the slides' videos don't play in the PDF)
+YOLO finds speed limit signs in two dashcam drives, one in the day and one at night, and four simple classifiers read the speed. Each reading is compared with what Honda Sensing showed on the dashboard. The methods and results are in the [Final Report](docs/report.pdf).
