@@ -334,6 +334,7 @@ class Modal(QWidget):
         QWidget.setParent(self, parent)
         self.loop, self.choice, self.names = QEventLoop(self), None, []
         self.card, self.text, self.row = QFrame(), QLabel(), QHBoxLayout()
+        self.check = Switch()  # an extra on/off choice, only for some questions
         self.card.setStyleSheet("QFrame { background: white; border-radius: 28px; } QLabel { font-size: 16px; font-weight: 600; }"
                                 "QPushButton { border: none; border-radius: 20px; padding: 0 20px; font-weight: 600; }")
         self.text.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -342,17 +343,22 @@ class Modal(QWidget):
         inside.setContentsMargins(28, 28, 28, 28)
         inside.setSpacing(20)
         inside.addWidget(self.text)
+        inside.addWidget(self.check, alignment=Qt.AlignmentFlag.AlignCenter)
         inside.addLayout(self.row)
         outer = QVBoxLayout(self)
         outer.addWidget(self.card, alignment=Qt.AlignmentFlag.AlignCenter)
         self.hide()
 
-    def ask(self, text, names):
-        """Returns the name of the button that was clicked, or None."""
+    def ask(self, text, names, toggle=None, checked=False):
+        """Returns the name of the button that was clicked, or None. With toggle, it also shows a switch with that text.
+        Read self.check.isChecked() afterwards."""
         while item := self.row.takeAt(0):
             if old := item.widget():
                 old.setParent(None)
         self.text.setText(text)
+        self.check.setVisible(toggle is not None)
+        self.check.setText(toggle or "")
+        self.check.set(checked)
         self.choice, self.names = None, names
         for name in names:
             button = HoverButton(name)
@@ -448,6 +454,40 @@ class TextFade(Fade):
 def mix(old, new, part):
     """A color part of the way from an old one to a new one."""
     return QColor(*(round(a + (b - a) * part) for a, b in zip(old.getRgb(), new.getRgb())))
+
+
+class Switch(QAbstractButton):
+    """An on/off switch with its text beside it."""
+    W, H = 34, 20  # the track
+
+    def __init__(self):
+        super().__init__()
+        self.setCheckable(True)
+        self.slide = Fade(self, 0.0, self.update)  # 0 is off, 1 is on
+        self.toggled.connect(lambda on: self.slide.go(1.0 if on else 0.0))
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # so Enter still picks the first button
+
+    def set(self, on):
+        """Sets it without sliding."""
+        self.setChecked(on)
+        self.slide.jump(1.0 if on else 0.0)
+
+    def sizeHint(self):
+        return QSize(self.W + 10 + self.fontMetrics().horizontalAdvance(self.text()), max(self.H, self.fontMetrics().height()))
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        top = (self.height() - self.H) / 2
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(mix(PILL.darker(115), QColor("#111827"), self.slide.now))
+        painter.drawRoundedRect(QRectF(0, top, self.W, self.H), self.H / 2, self.H / 2)
+        painter.setBrush(Qt.GlobalColor.white)
+        painter.drawEllipse(QPointF(self.H / 2 + (self.W - self.H) * self.slide.now, top + self.H / 2), self.H / 2 - 3, self.H / 2 - 3)
+        painter.setPen(QColor("#111827"))
+        painter.drawText(QRectF(self.W + 10, 0, self.width() - self.W - 10, self.height()),
+                         Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.text())
 
 
 class HoverButton(QPushButton):
@@ -929,6 +969,7 @@ class Viewer(QWidget):
         self.button.clicked.connect(self.toggle)
         self.previous_button.clicked.connect(self.previous_event)
         self.next_button.clicked.connect(self.next_event)
+        self.shortcuts = []
         for key, action in [(Qt.Key.Key_Space, self.toggle), (Qt.Key.Key_Left, self.previous_event),
                             (Qt.Key.Key_Right, self.next_event),
                             ("Shift+Left", lambda: self.skip(-SKIP)), ("Shift+Right", lambda: self.skip(SKIP)),
@@ -939,6 +980,7 @@ class Viewer(QWidget):
             shortcut = QShortcut(QKeySequence(key), self)
             shortcut.setAutoRepeat(False)  # holding it down counts once
             shortcut.activated.connect(action)
+            self.shortcuts.append(shortcut)
         self.timeline = Timeline(self.count, self.fps, [])
         self.timeline.moved.connect(self.scrub)
         self.timeline.edited.connect(self.edit_mark)
@@ -1218,7 +1260,8 @@ class Viewer(QWidget):
             return
         playing = self.playing
         self.set_playing(False)
-        choice = self.modal.ask("Save this clip as", [*CLIPS, "Both", "Cancel"])
+        choice = self.modal.ask("Save this clip as", [*CLIPS, "Both", "Cancel"], toggle="Include controls")  # off each time
+        controls = self.modal.check.isChecked()
         kinds = list(CLIPS) if choice == "Both" else [choice] if choice in CLIPS else []
         if kinds:
             first = kinds[0].lower()
@@ -1228,22 +1271,28 @@ class Viewer(QWidget):
             other = files[kinds[-1]] if len(files) > 1 else None  # the save window only checked the first one
             if files and (not (other and other.exists()) or self.modal.ask(f"{other.name} already exists.", ["Replace", "Cancel"]) == "Replace"):
                 self.cancel()
-                self.save_clip(files, start, end)
+                self.save_clip(files, start, end, controls)
         self.set_playing(playing)
 
-    def save_clip(self, files, start, end):
-        """Draws each frame without the buttons and sends it to ffmpeg. The timeline only shows the clip."""
+    def save_clip(self, files, start, end, controls=False):
+        """Draws each frame and sends it to ffmpeg. The timeline only shows the clip. Without controls, the clip stops
+        under the timeline. With them, it goes down to the buttons, and the pause button shows, as if it were playing."""
         fades = [self.box_fade, self.sign.title, self.sign.value,
                  *(card.value for card in self.small_cards), *(card.time for card in self.small_cards)]
         back, view = self.frame, (self.timeline.left, self.timeline.span)
         self.timer.stop()
-        self.setEnabled(False)  # so the keys do nothing until it's done
+        for shortcut in self.shortcuts:  # so the keys do nothing until it's done (the cover stops the mouse)
+            shortcut.setEnabled(False)
         self.loading.start("Saving clip 0%")
         self.timeline.left, self.timeline.span = start, end - start
         self.find_sign(start)
-        height = self.bar.y() + self.timeline.geometry().bottom() + 1  # everything above the buttons
+        if controls:
+            self.button.shape = "pause"
+            height, margin = self.bar.geometry().bottom() + 1, 0  # down to the bottom of the buttons, not the empty space under them
+        else:
+            height, margin = self.bar.y() + self.timeline.geometry().bottom() + 1, 10  # everything above the buttons
         ratio = self.devicePixelRatioF()
-        wide, tall = (math.ceil(size * ratio / 2) * 2 for size in (self.width(), height + 10))  # videos need even sizes
+        wide, tall = (math.ceil(size * ratio / 2) * 2 for size in (self.width(), height + margin))  # videos need even sizes
         # Only replaces old files when it's finished
         parts = {kind: file.with_name(f"{file.stem}.part{file.suffix}") for kind, file in files.items()}
         outputs = [word for kind, part in parts.items() for word in (*CLIPS[kind], str(part))]
@@ -1283,7 +1332,8 @@ class Viewer(QWidget):
             return
         self.timeline.left, self.timeline.span = view
         self.loading.stop()
-        self.setEnabled(True)
+        for shortcut in self.shortcuts:
+            shortcut.setEnabled(True)
         for fade in fades:
             fade.resume()
         self.jump(back)
