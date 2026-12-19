@@ -9,3 +9,10 @@ opencv-python
 pyyaml
 scikit-learn
 joblib
+jupyter
+# What albumentations and albucore need. They are installed separately with --no-deps (see the README),
+# because they would otherwise add opencv-python-headless next to opencv-python.
+scipy
+pydantic
+simsimd
+stringzilla
